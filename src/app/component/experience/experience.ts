@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { calculateExperience } from '../../shared/experience.utils';
 
 @Component({
   selector: 'app-experience',
@@ -10,6 +11,7 @@ import { Component, OnInit } from '@angular/core';
 export class Experience implements OnInit {
   
   animate = false;
+  experience = calculateExperience();
   
   ngOnInit(): void {
     this.setUpScrollAnimation();
@@ -29,5 +31,4 @@ export class Experience implements OnInit {
       observer.observe(experienceSection);
     }
   }
-  
 }

@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { calculateExperience } from '../../shared/experience.utils';
 
 interface Skill {
   name: string;
@@ -14,20 +15,6 @@ interface Skill {
   styleUrl: './about.scss'
 })
 export class About implements OnInit {
-  // animate = false;
-
-  // ngOnInit(): void {
-  //   setTimeout (() => {
-  //     this.animate = true;
-  //   }, 200)
-  // }
-
-  // @HostListener('window:scroll', [])
-  // onScroll() {
-  //   const offset = window.scrollY;
-  //   if (offset > 1) this.animate = true;
-  // }
-
   animate = false;
 
   skills: Skill[] = [
@@ -39,13 +26,10 @@ export class About implements OnInit {
     { name: 'Express.js', percentage: 82, color: 'from-gray-600 to-gray-800' }
   ];
 
-   startDate = new Date('2023-11-01');
-   currentDate = new Date();
-   diffInMonths = (this.currentDate.getFullYear() - this.startDate.getFullYear()) * 12 + (this.currentDate.getMonth() - this.startDate.getMonth());
-   experienceYears = (this.diffInMonths / 12).toFixed(1);
+  experience = calculateExperience();
 
   stats = [
-    { value: '2', label: 'Years Experience' },
+    { value: this.experience.shortLabel, label: 'Professional Experience' },
     { value: '2', label: 'Projects Completed' },
     { value: '5+', label: 'Technologies' },
     { value: '100%', label: 'Client Satisfaction' }

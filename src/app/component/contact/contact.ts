@@ -19,6 +19,8 @@ export class Contact {
   private templateId: string = "template_jsih104";
   private publicKey:string = "dSs0D0rbHUWOn6y4g";
   animate = false;
+  isSending = false;
+  sendStatus: 'idle' | 'success' | 'error' = 'idle';
 
 
   constructor(private fb: FormBuilder) {
@@ -50,6 +52,11 @@ export class Contact {
   }
 
   public sendEmail(): void {
+    if (this.emailForm.invalid || this.isSending) return;
+
+    this.isSending = true;
+    this.sendStatus = 'idle';
+
     emailjs.send(
       this.serviceId,
       this.templateId,
@@ -57,16 +64,18 @@ export class Contact {
       this.publicKey
     ).then(
       (response: EmailJSResponseStatus) => {
-        if(response) {
-          alert('✅ Message sent successfully!');
+        if (response) {
+          this.sendStatus = 'success';
           this.emailForm.reset();
         }
       },
       (error) => {
-        alert('❌ Failed to send message.');
+        this.sendStatus = 'error';
         console.error(error);
       }
-    )
+    ).finally(() => {
+      this.isSending = false;
+    });
   }
 
 }

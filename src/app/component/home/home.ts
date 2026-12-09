@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { calculateExperience } from '../../shared/experience.utils';
 
 @Component({
   selector: 'app-home',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './home.scss'
 })
 export class Home {
-
+  experience = calculateExperience();
 }
